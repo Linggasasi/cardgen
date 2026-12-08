@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gencard</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span><b>Generator Card</b><span class="pill">Prototipe · Kelompok 7</span></div>
+<span class="info">ⓘ Kartu 85,6 × 54 mm · ekspor 300 DPI</span></header>
+<nav class="tabs"><button class="tab on" data-t="single">👤 Kartu tunggal</button><button class="tab" data-t="mass">▦ Mode massal (CSV)</button></nav>
+
+<main id="single" class="pane on"><aside class="panel">
+<h6>TEMPLATE</h6><div class="tpls">
+<button class="tpl on" data-v="panitia"><span class="th th-p"></span>Panitia</button>
+<button class="tpl" data-v="member"><span class="th th-m"></span>Member</button>
+<button class="tpl" data-v="nama"><span class="th th-n"></span>Kartu nama</button></div>
+<h6>DATA KARTU</h6>
+<label class="f"><small>Nama</small><input data-k="nama" value="Rina Aulia"></label>
+<label class="f"><small>Jabatan / peran</small><input data-k="jabatan" value="Koordinator Acara"></label>
+<div class="row"><label class="f"><small>ID / nomor</small><input data-k="id" value="PNT-014"></label><label class="f"><small>Email</small><input data-k="email" value="rina@kampus.ac.id"></label></div>
+<div class="row"><label class="f"><small>Telepon</small><input data-k="telp" value="+62 812 3456 7890"></label><label class="f"><small>Website</small><input data-k="web" value="www.kampus.ac.id"></label></div>
+<label class="f"><small>Organisasi / brand</small><input data-k="org" value="Nama Organisasi Anda"></label>
+<h6>LOGO ACARA</h6><label class="drop" id="dropLogo"><input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><b id="logoTxt">☁ Pilih logo acara</b><small>PNG transparan disarankan · maks 2 MB</small></label>
+<button class="btn out" id="logoDel" style="display:none;margin-top:8px">Hapus logo</button>
+<h6>FOTO</h6><label class="drop" id="drop"><input type="file" id="foto" accept="image/jpeg,image/png,image/webp" hidden><b>☁ Seret foto ke sini atau pilih berkas</b><small>JPG, PNG, WebP · maks 5 MB</small></label>
+<h6>GAYA</h6><small class="lbl">Warna utama (palet Google)</small>
+<div class="dots"><button class="dot on" data-c="biru"></button><button class="dot" data-c="merah"></button><button class="dot" data-c="kuning"></button><button class="dot" data-c="hijau"></button></div>
+<small class="hint">ⓘ Warna teks menyesuaikan otomatis agar tetap terbaca.</small>
+<div class="row"><label class="f"><small>Font</small><select id="font"><option>Trebuchet MS</option><option>Roboto</option><option>Arial</option><option>Georgia</option></select></label>
+<div><small class="lbl">Orientasi</small><div class="seg"><button data-o="landscape">Landscape</button><button data-o="portrait" class="on">✓ Portrait</button></div></div></div>
+<h6>QR CODE</h6><label class="sw"><input type="checkbox" id="qrOn" checked><span></span>Sertakan QR code di kartu</label>
+<label class="f"><small>Isi QR (URL atau teks)</small><input data-k="qr" value="PNT-014"></label>
+<div class="acts"><button class="btn" id="dl">⬇ Unduh PNG</button><button class="btn out" id="reset">↻ Reset</button></div>
+</aside>
+<section class="stage"><div class="sh"><div><h3>Pratinjau kartu</h3><small>Perubahan data tampil seketika di sini.</small></div><span class="chip">🔍 100%</span></div>
+<div class="canvas"><div id="card"></div></div><small class="exp" id="exp">ⓘ Ekspor: 638 × 1011 px · 300 DPI · PNG</small></section></main>
+
+<main id="mass" class="pane"><aside class="panel">
+<div class="step"><i class="ok">✓</i><div><b>Unduh contoh CSV</b><small>Isi datanya mengikuti format kolom contoh.</small><button class="btn tonal" id="sample">📄 Unduh contoh CSV</button></div></div>
+<div class="step"><i class="ok" id="s2">2</i><div><b>Unggah berkas CSV</b><small>Maksimal 300 baris per berkas.</small><label class="file" id="fileBox"><input type="file" id="csv" accept=".csv" hidden><span id="fname">Pilih berkas .csv</span><em>Ganti</em></label></div></div>
+<div class="step"><i class="num">3</i><div><b>Petakan kolom ke field kartu</b><small>Cocokkan kolom CSV dengan data di kartu.</small></div></div>
+<div id="map"></div>
+<div class="step"><i class="num">4</i><div><b>Buat semua kartu</b><small>Hasilnya satu berkas ZIP berisi PNG 300 DPI.</small></div></div>
+<button class="btn wide" id="gen">🗂 Generate ZIP (PNG)</button><small class="hint">ⓘ Desain, template, warna, dan foto diambil dari tab Kartu tunggal.</small>
+</aside><section class="stage"><div class="sh"><div><h3>Pratinjau data</h3><small id="sum">Belum ada berkas.</small></div><span class="chip" id="pv">Pratinjau baris 1 dari 0</span></div>
+<div class="tbl"><table><thead><tr><th>#</th><th>NAMA</th><th>JABATAN</th><th>ID</th><th>EMAIL</th><th class="r">STATUS</th></tr></thead><tbody id="tb"></tbody></table><small class="more" id="more"></small></div>
+<div class="duo"><div class="box mini"><div id="mini"></div><div><b>Pratinjau kartu baris 1</b><small>Template, warna, dan foto mengikuti pengaturan di tab Kartu tunggal.</small><span class="tag" id="t1"></span><span class="tag" id="t2"></span><span class="tag g" id="t3"></span></div></div>
+<div class="box done" id="done"><b>✓ ZIP siap diunduh</b><small id="dc">Belum dibuat</small><div class="bar"><i id="bar"></i></div><small id="zn"></small><button class="btn" id="dz" disabled>⬇ Unduh ZIP</button></div></div></section></main>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script></body></html>
