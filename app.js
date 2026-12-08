@@ -54,7 +54,7 @@ $('#reset').onclick=()=>{$$('[data-k]').forEach(i=>i.value=i.defaultValue);S.fot
 /* ===== MODE MASSAL ===== */
 const FIELDS=[['nama','Nama','full_name'],['jabatan','Jabatan','position'],['id','ID / nomor','member_id'],['email','Email','email'],['telp','Telepon','phone'],['web','Website',''],['qr','Isi QR','member_id']];
 $('#sample').onclick=()=>save(new Blob([`full_name,position,member_id,email,phone
-Rina Aulia,Koordinator Acara,PNT-014,rina@kampus.ac.id,+62 812 3456 7890
+Lingga Sasi Ramadhan,Koordinator Acara,PNT-014,lingga24@gunadarma.ac.id,+62 812 3456 7890
 Bima Pratama,Sie Acara,PNT-015,bima@kampus.ac.id,+62 812 1111 2222
 Eka Wulandari,Bendahara,PNT-018,,+62 812 3333 4444
 `],{type:'text/csv'}),'contoh-generator-card.csv');
